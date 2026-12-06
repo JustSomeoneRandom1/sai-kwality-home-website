@@ -1101,3 +1101,63 @@ footer .copyright { color: #aeb8b0; }
   .faq-section { gap: 32px; }
   .nav-contact-link { padding: 10px 0 !important; }
 }
+
+
+/* Clear, listing-style property information and a calmer homepage ending */
+.facilities-section { background: #f7f5ef; }
+.facilities-heading { margin-bottom: 34px; }
+.facilities-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.facility-card {
+  padding:30px 28px; background:#fff; border:1px solid #e6dfd2;
+  box-shadow:0 12px 34px rgba(30,43,35,.045);
+}
+.facility-icon {
+  display:grid; place-items:center; width:42px; height:42px; margin-bottom:18px;
+  border-radius:50%; color:var(--gold); background:#f4efe4; font-size:23px;
+}
+.facility-card h3,.surroundings-card h3 {
+  margin:0 0 16px; color:var(--green); font:600 22px/1.25 "Playfair Display",Georgia,serif;
+}
+.facility-card ul,.surroundings-card ul { list-style:none; padding:0; margin:0; }
+.facility-card li,.surroundings-card li {
+  position:relative; padding:7px 0 7px 20px; color:#626e65; font-size:12px; line-height:1.55;
+  border-bottom:1px solid #f0ede6;
+}
+.facility-card li::before,.surroundings-card li::before {
+  content:"✓"; position:absolute; left:0; top:7px; color:#a18452; font-weight:700;
+}
+.facilities-footnote {
+  margin-top:18px; padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px;
+  background:#eae6dc; color:#58645c;
+}
+.facilities-footnote span,.surroundings-kicker { color:#987a49; font-size:9px; font-weight:700; letter-spacing:1.8px; }
+.facilities-footnote p { font-size:11px; }
+.surroundings-section { background:#fff; }
+.surroundings-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.surroundings-card { padding:28px; border:1px solid #e6dfd2; background:#fbfaf7; }
+.surroundings-card h3 { margin-top:12px; font-size:21px; }
+.surroundings-divider { height:1px; background:#e4ded2; margin:22px 0; }
+.surroundings-small { margin:18px 0; color:#6b766e; font-size:12px; line-height:1.8; }
+.surroundings-map-link { margin-top:4px; }
+.address-strip {
+  margin-top:20px; padding:24px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px;
+  background:#f2efe7; border-left:3px solid var(--gold);
+}
+.address-strip p { margin-top:5px; color:#5f6a62; font-size:13px; }
+.address-strip p strong { color:var(--green); }
+.conversion-section { position:relative; overflow:hidden; }
+.conversion-actions { position:relative; z-index:1; }
+.conversion-secondary { color:#f4eee2; border-bottom:1px solid rgba(232,211,171,.7); padding-bottom:5px; font-size:12px; }
+footer { border-top:1px solid rgba(255,255,255,.09); }
+footer .footer-links a { padding:8px 0; }
+@media (max-width: 900px) {
+  .facilities-grid,.surroundings-grid { grid-template-columns:1fr 1fr; }
+  .facility-card:last-child,.surroundings-card:last-child { grid-column:1 / -1; }
+}
+@media (max-width: 620px) {
+  .facilities-grid,.surroundings-grid { grid-template-columns:1fr; }
+  .facility-card:last-child,.surroundings-card:last-child { grid-column:auto; }
+  .facility-card,.surroundings-card { padding:24px 22px; }
+  .address-strip { align-items:flex-start; flex-direction:column; padding:22px; }
+  .facilities-footnote { align-items:flex-start; flex-direction:column; }
+}
