@@ -1174,3 +1174,46 @@ footer .footer-links a { padding:8px 0; }
 @media (max-width: 600px) {
   .site-header nav .nav-contact-link { padding:7px 10px !important; }
 }
+
+
+/* Homepage hero refresh: use a real property photo and lead with the stay */
+.hero {
+  min-height: min(820px, calc(100svh - 82px));
+  background-image: url("images/Living-room.jpeg");
+  background-position: center 54%;
+}
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(13,27,20,.91) 0%, rgba(18,34,26,.76) 43%, rgba(18,34,26,.25) 100%),
+    linear-gradient(0deg, rgba(12,25,19,.55), transparent 58%);
+}
+.hero-content { max-width: 850px; }
+.hero .eyebrow { color:#e4c98f; letter-spacing:3px; }
+.hero h1 { max-width: 850px; font-size:clamp(48px,7.5vw,96px); text-wrap:balance; }
+.hero-copy { max-width:590px; font-size:clamp(15px,1.4vw,18px); }
+.hero-highlights {
+  display:flex; flex-wrap:wrap; align-items:center; gap:13px 20px;
+  margin:0 0 32px; color:#f6f2e8; font-size:11px; letter-spacing:.35px;
+}
+.hero-highlights span { display:inline-flex; align-items:baseline; gap:5px; }
+.hero-highlights strong { color:#e4c98f; font-size:14px; }
+.hero-highlights i { width:3px; height:3px; border-radius:50%; background:#c5a36a; }
+.hero-actions { margin-top:0; }
+.site-header nav .nav-contact-link {
+  color:var(--green) !important; background:#f4f0e7;
+  border:1px solid #e5dccb; padding:10px 14px !important;
+  font-weight:700 !important; white-space:nowrap;
+}
+.site-header nav .nav-contact-link::after { display:none !important; }
+.site-header nav .nav-contact-link:hover { background:#eae3d5; border-color:var(--gold); }
+@media (max-width:800px) {
+  .hero { min-height: min(760px, calc(100svh - 105px)); background-position:58% center; }
+  .hero-highlights { gap:10px 13px; max-width:430px; }
+}
+@media (max-width:600px) {
+  .hero { min-height:690px; }
+  .hero h1 { font-size:clamp(42px,11.5vw,60px); }
+  .hero-highlights { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:25px; }
+  .hero-highlights i { display:none; }
+  .hero-highlights span { padding:9px 11px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16); }
+}
