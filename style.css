@@ -1161,3 +1161,16 @@ footer .footer-links a { padding:8px 0; }
   .address-strip { align-items:flex-start; flex-direction:column; padding:22px; }
   .facilities-footnote { align-items:flex-start; flex-direction:column; }
 }
+
+
+/* Keep the Contact destination obvious in every page header */
+.site-header nav .nav-contact-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:9px 14px; color:var(--green) !important; font-weight:700 !important;
+  background:#f4f0e7; border:1px solid #e5dccb;
+}
+.site-header nav .nav-contact-link::after { display:none; }
+.site-header nav .nav-contact-link:hover { background:#eae3d5; border-color:var(--gold); }
+@media (max-width: 600px) {
+  .site-header nav .nav-contact-link { padding:7px 10px !important; }
+}
