@@ -1352,3 +1352,52 @@ a.quick-enquiry-float { text-decoration:none; }
 .site-header nav a[href="contact.html"] { display:inline-flex; align-items:center; min-height:42px; color:var(--ink) !important; font:inherit; cursor:pointer; background:none !important; border:0 !important; padding:0 !important; }
 .site-header nav a[href="contact.html"]:hover { color:var(--gold) !important; }
 .site-header nav a[href="contact.html"]::after { display:none !important; }
+
+
+/* Restore the same animated underline on the plain-text Contact navigation link */
+.site-header nav a[href="contact.html"]::after {
+  display:block !important;
+  content:"";
+  position:absolute;
+  left:0;
+  right:100%;
+  bottom:4px;
+  height:1px;
+  background:var(--gold);
+  transition:right .25s ease;
+}
+.site-header nav a[href="contact.html"]:hover::after,
+.site-header nav a[href="contact.html"][aria-current="page"]::after {
+  right:0 !important;
+}
+
+/* Homepage guest reviews: genuine excerpts supplied by the property owner */
+.reviews-section { background:#f7f5ef; }
+.guest-reviews-group { display:grid; gap:34px; }
+.guest-reviews-platform { padding:clamp(22px,3vw,34px); background:#fff; border:1px solid #e6dfd2; }
+.guest-reviews-platform-heading { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+.guest-platform-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; color:#fff; font-size:23px; font-weight:700; }
+.airbnb-icon { background:#e35d5d; }
+.booking-icon { background:#003b95; font-family:Arial,sans-serif; font-size:18px; }
+.guest-platform-kicker { color:#8b8c82; font-size:9px; font-weight:700; letter-spacing:1.8px; }
+.guest-reviews-platform-heading h3 { margin:3px 0 0; color:var(--green); font:600 21px/1.2 "Playfair Display",Georgia,serif; }
+.guest-reviews-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.booking-reviews-platform .guest-reviews-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.guest-review-card { display:flex; flex-direction:column; min-height:190px; padding:22px; background:#fbfaf7; border:1px solid #eee9df; }
+.guest-review-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; color:var(--green); font-size:12px; }
+.guest-review-stars { color:#b38d4e; font-size:13px; letter-spacing:1px; white-space:nowrap; }
+.guest-review-score { padding:5px 8px; color:#fff; background:#003b95; border-radius:2px; font-size:12px; font-weight:700; }
+.guest-review-card blockquote { margin:0; color:#4e5b53; font-size:13px; line-height:1.75; }
+.guest-review-card h4 { margin:0 0 10px; color:#263d33; font-size:14px; line-height:1.55; }
+.guest-review-source { display:block; margin-top:auto; padding-top:17px; color:#898c83; font-size:9px; letter-spacing:.35px; }
+.guest-reviews-more { display:inline-flex; gap:12px; align-items:center; margin-top:18px; padding-bottom:5px; color:var(--green); border-bottom:1px solid var(--gold); font-size:11px; font-weight:700; letter-spacing:.4px; }
+.guest-reviews-more:hover { color:#987c4d; }
+.reviews-note { margin:20px 0 0; color:#85887f; font-size:10px; line-height:1.7; }
+@media(max-width:900px) {
+  .guest-reviews-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:620px) {
+  .guest-reviews-platform { padding:18px; }
+  .guest-reviews-grid,.booking-reviews-platform .guest-reviews-grid { grid-template-columns:1fr; }
+  .guest-review-card { min-height:0; }
+}
