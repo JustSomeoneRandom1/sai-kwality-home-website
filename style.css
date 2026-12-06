@@ -1261,3 +1261,94 @@ footer .footer-links a { padding:8px 0; }
   .site-header nav .nav-contact-link { min-height:34px; padding:6px 9px !important; }
   .header-cta { margin-left:auto; }
 }
+
+
+/* Plain-text Contact us navigation: same simple treatment on every page */
+.site-header nav .nav-contact-link { all: unset; }
+.site-header nav a[href="contact.html"] {
+  color:var(--ink); font:inherit; cursor:pointer; position:relative;
+}
+.site-header nav a[href="contact.html"]:hover { color:var(--gold); }
+.site-header nav a[href="contact.html"]:focus-visible { outline:2px solid var(--gold); outline-offset:5px; }
+
+/* The floating Contact us shortcut is a direct link to the enquiry form */
+a.quick-enquiry-float { text-decoration:none; }
+
+/* A dedicated booking experience, distinct from the homepage */
+.booking-hero {
+  min-height:clamp(520px,68vh,700px); position:relative; display:flex; align-items:center;
+  padding:clamp(64px,8vw,110px) 10%; color:#fff; overflow:hidden; isolation:isolate;
+  background:var(--green);
+}
+.booking-hero-photo { position:absolute; z-index:-2; inset:0; background:url("images/Living-room.jpeg") center 52%/cover no-repeat; }
+.booking-hero-shade {
+  position:absolute; z-index:-1; inset:0;
+  background:linear-gradient(90deg,rgba(13,27,20,.91) 0%,rgba(13,27,20,.78) 45%,rgba(13,27,20,.2) 100%);
+}
+.booking-hero-copy { max-width:720px; }
+.booking-hero-copy .eyebrow { color:#e4c98f; }
+.booking-hero h1 { margin:18px 0 22px; font-size:clamp(52px,7vw,88px); line-height:1.02; letter-spacing:-.04em; }
+.booking-hero h1 em,.reservation-heading h2 em,.booking-steps-heading h2 em,.booking-enquiry-band h2 em { color:#dfc18a; }
+.booking-hero-copy > p:not(.eyebrow) { max-width:530px; color:#f0eee8; font-size:16px; line-height:1.85; }
+.booking-hero-facts { display:flex; flex-wrap:wrap; gap:9px; margin:27px 0 32px; }
+.booking-hero-facts span { padding:9px 13px; color:#fff; border:1px solid rgba(255,255,255,.32); background:rgba(255,255,255,.08); font-size:10px; letter-spacing:.5px; }
+.booking-scroll-link { display:inline-flex; gap:18px; align-items:center; color:#f4e6c9; border-bottom:1px solid rgba(228,201,143,.65); padding-bottom:8px; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.booking-scroll-link span { font-size:17px; }
+.reservation-section { display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(36px,7vw,100px); align-items:center; background:#f7f5ef; }
+.reservation-heading h2,.booking-steps-heading h2 { font-size:clamp(38px,4.5vw,58px); line-height:1.08; }
+.reservation-heading h2 em,.booking-steps-heading h2 em { color:#987c4d; }
+.reservation-heading > p:last-child { max-width:410px; margin-top:20px; color:#68736b; font-size:14px; line-height:1.9; }
+.reservation-options { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.reservation-card { min-height:300px; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(23px,3vw,34px); background:#fff; border:1px solid #e5dfd3; box-shadow:0 15px 38px rgba(30,43,35,.06); }
+.reservation-brand { display:flex; align-items:center; gap:10px; color:#8b8b80; font-size:9px; font-weight:700; letter-spacing:1.5px; }
+.reservation-brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; color:#fff; background:#e35d5d; font-size:19px; font-weight:700; letter-spacing:0; }
+.reservation-booking .reservation-brand-mark { background:#003b95; font-family:Arial,sans-serif; }
+.reservation-card h3 { margin:23px 0 10px; color:var(--green); font:600 22px/1.2 "Playfair Display",Georgia,serif; }
+.reservation-card > p { color:#68736b; font-size:12px; line-height:1.8; margin-bottom:22px; }
+.reservation-card .button { width:100%; margin-top:auto; justify-content:space-between; }
+.reservation-card-note { display:block; margin-top:13px; color:#888b82; font-size:10px; line-height:1.5; }
+.reservation-note { grid-column:2; color:#85887f; font-size:10px; line-height:1.7; margin-top:-24px; }
+.booking-steps-section { display:grid; grid-template-columns:.7fr 1.3fr; gap:clamp(36px,7vw,95px); align-items:start; background:#fff; }
+.booking-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.booking-steps article { padding:25px 20px; border-top:2px solid var(--gold); background:#fbfaf7; }
+.booking-steps article > span { color:#a48755; font-size:10px; font-weight:700; letter-spacing:2px; }
+.booking-steps h3 { margin:19px 0 10px; color:var(--green); font-size:16px; }
+.booking-steps p { color:#68736b; font-size:12px; line-height:1.75; }
+.booking-enquiry-band {
+  display:flex; align-items:center; justify-content:space-between; gap:30px;
+  padding:clamp(50px,7vw,85px) 10%; color:#fff; background:#243b30;
+}
+.booking-enquiry-band > div { max-width:620px; }
+.booking-enquiry-band .eyebrow { color:#dfc18a; }
+.booking-enquiry-band h2 { margin:12px 0; font-size:clamp(36px,4.5vw,54px); line-height:1.08; }
+.booking-enquiry-band > div > p:last-child { max-width:500px; color:#d7ded8; font-size:13px; line-height:1.8; }
+.booking-enquiry-band .button { min-width:210px; }
+.booking-location-strip { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:32px 10%; background:#f1eee6; }
+.booking-location-strip .eyebrow { color:#987c4d; }
+.booking-location-strip h2 { margin:7px 0; color:var(--green); font:600 22px/1.2 "Playfair Display",Georgia,serif; }
+.booking-location-strip p:last-child { color:#68736b; font-size:12px; }
+.booking-location-strip .text-link { white-space:nowrap; color:var(--green); }
+@media(max-width:980px) {
+  .reservation-section,.booking-steps-section { grid-template-columns:1fr; }
+  .reservation-heading > p:last-child { max-width:650px; }
+  .reservation-note { grid-column:1; margin-top:0; }
+}
+@media(max-width:680px) {
+  .booking-hero { min-height:610px; padding:75px 7%; }
+  .booking-hero-shade { background:linear-gradient(90deg,rgba(13,27,20,.91),rgba(13,27,20,.57)); }
+  .booking-hero h1 { font-size:clamp(45px,12vw,65px); }
+  .booking-hero-copy > p:not(.eyebrow) { font-size:14px; }
+  .booking-hero-facts { gap:7px; }
+  .booking-hero-facts span { font-size:9px; padding:8px 10px; }
+  .reservation-options,.booking-steps { grid-template-columns:1fr; }
+  .reservation-card { min-height:0; }
+  .booking-enquiry-band,.booking-location-strip { align-items:flex-start; flex-direction:column; padding:52px 7%; }
+  .booking-enquiry-band .button { width:100%; }
+}
+
+/* Homepage hero: use the warm interior photograph as the first impression */
+.hero { background-image:url("images/Living-room.jpeg") !important; background-position:center 54% !important; }
+.site-header nav .nav-contact-link { all:unset !important; }
+.site-header nav a[href="contact.html"] { display:inline-flex; align-items:center; min-height:42px; color:var(--ink) !important; font:inherit; cursor:pointer; background:none !important; border:0 !important; padding:0 !important; }
+.site-header nav a[href="contact.html"]:hover { color:var(--gold) !important; }
+.site-header nav a[href="contact.html"]::after { display:none !important; }
