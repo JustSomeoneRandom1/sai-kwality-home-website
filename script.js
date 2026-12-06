@@ -99,14 +99,42 @@
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // A restrained cinematic scroll layer: progress indicator and subtle hero drift.
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+  let scrollFrame = 0;
+  function updateScrollScene() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    progress.style.width = Math.min(100, (window.scrollY / maxScroll) * 100) + "%";
+    if (!reduceMotion) {
+      const hero = document.querySelector(".hero, .page-hero");
+      if (hero && window.scrollY < hero.offsetHeight) {
+        hero.style.setProperty("--hero-shift", (window.scrollY * 0.16).toFixed(1) + "px");
+      }
+    }
+    scrollFrame = 0;
+  }
+  function requestScrollScene() {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollScene);
+  }
+  window.addEventListener("scroll", requestScrollScene, { passive: true });
+  window.addEventListener("resize", requestScrollScene, { passive: true });
+  updateScrollScene();
+
   // Reveal content as it enters the viewport. Content remains visible by
   // default; the hidden state is enabled only after the observer is ready.
   const revealTargets = document.querySelectorAll(
     ".intro-label, .intro > div:not(.intro-label), .property-photo, .property-info, " +
-    ".section-heading, .gallery-grid figure, .map-copy, .map-frame, " +
-    ".contact-section > *"
+    ".guest-type-card, .highlight-item, .section-heading, .gallery-viewer, " +
+    ".booking-overview-photo, .booking-overview-copy, .booking-space-grid article, " +
+    ".contact-page-copy, .contact-page-cards, .enquiry-intro, .enquiry-form, " +
+    ".map-copy, .map-frame, .conversion-copy, .conversion-actions, " +
+    ".booking-bottom-cta, .contact-address, .contact-section > *"
   );
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window && revealTargets.length) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
@@ -119,7 +147,7 @@
 
     revealTargets.forEach((element, index) => {
       element.classList.add("reveal-on-scroll");
-      if (element.matches(".gallery-grid figure")) {
+      if (element.matches(".guest-type-card, .highlight-item, .booking-space-grid article")) {
         element.style.setProperty("--reveal-delay", (index % 4) * 100 + "ms");
       }
       revealObserver.observe(element);
