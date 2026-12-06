@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" href="favicon.svg">
   <link rel="canonical" href="https://saikwalityhome.co.uk/booking.html">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,132 +30,74 @@
       <a href="index.html">Home</a>
       <a href="index.html#property">Our Property</a>
       <a href="booking.html" aria-current="page">Booking</a>
-      <a class="nav-contact-link" href="contact.html#contact-form">Contact us</a>
+      <a href="contact.html">Contact us</a>
     </nav>
     <a class="header-cta" href="booking.html">Book your stay</a>
   </header>
 <main id="main-content">
-  <section class="page-hero">
-    <p class="eyebrow">RESERVE YOUR STAY</p>
-    <h1>Make your stay<br><em>in Grays feel easy.</em></h1>
-    <p>Choose your preferred booking platform to view our listing, dates and availability.</p>
-
-    <div class="booking-hero-actions" aria-label="Choose a booking platform">
-      <a class="button button-light" href="https://www.airbnb.co.uk/rooms/1366189690583511018" target="_blank" rel="noopener noreferrer">Book on Airbnb <span>↗</span></a>
-      <a class="button button-outline-light" href="https://www.booking.com/Share-pNHwYV" target="_blank" rel="noopener noreferrer">Book on Booking.com <span>↗</span></a>
-      <a class="button button-outline-light" href="contact.html#contact-form">Send an enquiry <span>✉</span></a>
-    </div>
-  </section>
-  <section class="booking-overview section-wrap" aria-labelledby="booking-overview-title">
-    <div class="booking-overview-photo">
-      <img src="images/Living-room.jpeg" alt="Living area at Sai Kwality Home">
-      <span>YOUR HOME IN WEST THURROCK</span>
-    </div>
-    <div class="booking-overview-copy">
-      <p class="eyebrow">A WELCOMING PLACE TO STAY</p>
-      <h2 id="booking-overview-title">Space to relax,<br><em>room to feel at home.</em></h2>
-      <p>Sai Kwality Home is a serviced stay in West Thurrock, Grays, offering a comfortable base for work trips, contractor visits, shopping breaks and family stays.</p>
-      <p>The property brings together a living area, bedrooms, kitchen, dining space, bathroom and garden. Whether you are staying for a few nights or arranging a longer visit, you can settle in and enjoy space to unwind after a busy day.</p>
-      <p class="booking-location"><strong>Find us:</strong> 2A First Avenue, West Thurrock, Grays, Essex, RM20 3JR</p>
-      <a class="text-link" href="contact.html#contact-form">Ask us about your stay ↗</a>
-    </div>
-  </section>
-
-  <section class="booking-spaces section-wrap" aria-labelledby="booking-spaces-title">
-    <p class="eyebrow">THE PROPERTY</p>
-    <h2 id="booking-spaces-title">Everything in one<br><em>welcoming place.</em></h2>
-    <p class="booking-spaces-intro">Take a look at the different spaces available throughout the home.</p>
-    <div class="booking-space-grid">
-      <article><span>01</span><h3>Living space</h3><p>A place to put your feet up, relax and spend time together.</p></article>
-      <article><span>02</span><h3>Bedrooms</h3><p>Separate sleeping spaces for a more settled stay.</p></article>
-      <article><span>03</span><h3>Kitchen & dining</h3><p>Space to prepare meals and enjoy time around the table.</p></article>
-      <article><span>04</span><h3>Bathroom & garden</h3><p>Practical home spaces to make your visit feel more comfortable.</p></article>
-    </div>
-  </section>
-
-  <section class="gallery-section section-wrap booking-gallery" id="gallery">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">TAKE A CLOSER LOOK</p>
-        <h2>Explore the home<br><em>before you arrive.</em></h2>
+  <section class="booking-hero">
+    <div class="booking-hero-photo" role="img" aria-label="Welcoming living room at Sai Kwality Home"></div>
+    <div class="booking-hero-shade"></div>
+    <div class="booking-hero-copy">
+      <p class="eyebrow">RESERVE YOUR STAY · WEST THURROCK</p>
+      <h1>Let’s get your<br><em>stay sorted.</em></h1>
+      <p>Check dates, compare the booking platforms and reserve your stay at Sai Kwality Home.</p>
+      <div class="booking-hero-facts">
+        <span>2 bedrooms</span><span>Free parking</span><span>Garden</span><span>Free Wi-Fi</span>
       </div>
-      <p>Browse photographs of the living area, bedrooms, kitchen, bathroom, dining space and garden. Choose a thumbnail to change the featured photograph, or open it full size to browse every image.</p>
-    </div>
-    <div class="gallery-viewer" data-property-gallery>
-      <figure class="gallery-feature">
-        <button class="gallery-feature-open" type="button" data-gallery-open aria-label="Open Living room photo full screen">
-          <img class="gallery-feature-image" src="images/Living-room.jpeg" alt="Living room" decoding="async">
-          <span class="gallery-feature-hint">View full size <span aria-hidden="true">↗</span></span>
-        </button>
-        <figcaption class="gallery-feature-caption">Living space</figcaption>
-      </figure>
-      <div class="gallery-thumbnails" role="group" aria-label="Choose a property photograph">
-        <button class="gallery-thumb is-active" type="button" data-gallery-index="0" aria-pressed="true" aria-label="Show Living room photo">
-          <img src="images/Living-room.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Living space</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="1" aria-pressed="false" aria-label="Show Bedroom photo">
-          <img src="images/Bedroom.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Bedroom</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="2" aria-pressed="false" aria-label="Show Kitchen photo">
-          <img src="images/Kitchen.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Kitchen</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="3" aria-pressed="false" aria-label="Show Bathroom photo">
-          <img src="images/Bathroom.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Bathroom</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="4" aria-pressed="false" aria-label="Show Dining area photo">
-          <img src="images/Dining-area.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Dining area</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="5" aria-pressed="false" aria-label="Show Second bedroom photo">
-          <img src="images/Second-Bedroom.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Second bedroom</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="6" aria-pressed="false" aria-label="Show Living space photo">
-          <img src="images/Living-Space.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Living space</span>
-        </button>
-        <button class="gallery-thumb" type="button" data-gallery-index="7" aria-pressed="false" aria-label="Show Garden photo">
-          <img src="images/Garden.jpeg" alt="" loading="lazy" decoding="async">
-          <span>Garden</span>
-        </button>
-      </div>
+      <a class="booking-scroll-link" href="#choose-platform">Choose how to book <span>↓</span></a>
     </div>
   </section>
 
-
-
-
-  <section class="booking-options-section section-wrap" aria-labelledby="booking-options-title">
-    <p class="eyebrow">CHECK DATES & AVAILABILITY</p>
-    <h2 id="booking-options-title">Ready to plan<br><em>your stay?</em></h2>
-    <p class="booking-page-intro">Choose your preferred booking platform to view the full listing, check available dates and complete your reservation securely.</p>
-    <div class="booking-platforms booking-page-platforms">
-      <a class="booking-platform" href="https://www.airbnb.co.uk/rooms/1366189690583511018" target="_blank" rel="noopener noreferrer"><strong>Book on Airbnb</strong><span>View listing and availability ↗</span></a>
-      <a class="booking-platform" href="https://www.booking.com/Share-pNHwYV" target="_blank" rel="noopener noreferrer"><strong>Book on Booking.com</strong><span>Check dates and reserve ↗</span></a>
+  <section class="reservation-section section-wrap" id="choose-platform" aria-labelledby="reservation-title">
+    <div class="reservation-heading">
+      <p class="eyebrow">CHECK AVAILABILITY</p>
+      <h2 id="reservation-title">Where would you<br><em>like to book?</em></h2>
+      <p>Choose the platform you prefer. You’ll be taken to the Sai Kwality Home listing, where you can check live availability, guest details and the latest booking information.</p>
     </div>
-    <p class="booking-help">Need to ask a question before booking? <a class="text-link" href="contact.html#contact-form">Send us an enquiry ↗</a></p>
+    <div class="reservation-options">
+      <article class="reservation-card reservation-airbnb">
+        <div class="reservation-brand"><span class="reservation-brand-mark">A</span><span>BOOKING PARTNER</span></div>
+        <h3>Book with Airbnb</h3>
+        <p>View the property listing, guest reviews and available dates on Airbnb.</p>
+        <a class="button button-dark" href="https://www.airbnb.co.uk/rooms/1366189690583511018" target="_blank" rel="noopener noreferrer">Continue to Airbnb <span>↗</span></a>
+        <span class="reservation-card-note">You’ll complete your reservation on Airbnb.</span>
+      </article>
+      <article class="reservation-card reservation-booking">
+        <div class="reservation-brand"><span class="reservation-brand-mark">B.</span><span>BOOKING PARTNER</span></div>
+        <h3>Book with Booking.com</h3>
+        <p>Check the listing, review the booking details and choose your dates on Booking.com.</p>
+        <a class="button button-dark" href="https://www.booking.com/Share-pNHwYV" target="_blank" rel="noopener noreferrer">Continue to Booking.com <span>↗</span></a>
+        <span class="reservation-card-note">You’ll complete your reservation on Booking.com.</span>
+      </article>
+    </div>
+    <p class="reservation-note">Prices, availability and booking conditions are shown by the booking platform and may vary by dates and guest numbers.</p>
   </section>
-  <section class="conversion-section booking-conversion" aria-labelledby="booking-conversion-title">
-    <div class="conversion-copy">
-      <p class="eyebrow">READY WHEN YOU ARE</p>
-      <h2 id="booking-conversion-title">Make this your<br><em>home in Grays.</em></h2>
-      <p>Check your dates on your preferred platform, or send us a message if you would like to ask anything before booking.</p>
+
+  <section class="booking-steps-section section-wrap" aria-labelledby="booking-steps-title">
+    <div class="booking-steps-heading">
+      <p class="eyebrow">A SIMPLE WAY TO RESERVE</p>
+      <h2 id="booking-steps-title">Three steps to<br><em>your stay.</em></h2>
     </div>
-    <div class="conversion-actions">
-      <a class="button button-gold" href="https://www.airbnb.co.uk/rooms/1366189690583511018" target="_blank" rel="noopener noreferrer">View on Airbnb <span>↗</span></a>
-      <a class="button button-outline-light" href="https://www.booking.com/Share-pNHwYV" target="_blank" rel="noopener noreferrer">View on Booking.com <span>↗</span></a>
-      <a class="conversion-secondary" href="contact.html#contact-form">Ask us a question <span>→</span></a>
+    <div class="booking-steps">
+      <article><span>01</span><h3>Choose a platform</h3><p>Open Airbnb or Booking.com using the links above.</p></article>
+      <article><span>02</span><h3>Check your dates</h3><p>Enter your check-in, check-out and guest details to see current availability.</p></article>
+      <article><span>03</span><h3>Confirm your booking</h3><p>Review the price and booking conditions, then complete your reservation on the platform.</p></article>
     </div>
-    <span class="conversion-watermark" aria-hidden="true">SKH</span>
   </section>
-  <section class="booking-bottom-cta">
-    <p class="eyebrow">HAVE A QUESTION?</p>
-    <h2>We’re happy to help.</h2>
-    <a class="button button-light" href="contact.html#contact-form">Get in touch <span>→</span></a>
+
+  <section class="booking-enquiry-band">
+    <div>
+      <p class="eyebrow">NEED A HAND BEFORE BOOKING?</p>
+      <h2>Got a question<br><em>about your stay?</em></h2>
+      <p>Ask us about the property, your plans or anything you’d like to know before making a reservation.</p>
+    </div>
+    <a class="button button-gold" href="contact.html#contact-form">Send an enquiry <span>→</span></a>
+  </section>
+
+  <section class="booking-location-strip">
+    <div><p class="eyebrow">YOUR BASE IN THURROCK</p><h2>Sai Kwality Home</h2><p>2A First Avenue, West Thurrock, Grays, Essex, RM20 3JR</p></div>
+    <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=2A%20First%20Avenue%2C%20West%20Thurrock%2C%20Grays%2C%20RM20%203JR" target="_blank" rel="noopener noreferrer">View location on map ↗</a>
   </section>
 </main>
 
