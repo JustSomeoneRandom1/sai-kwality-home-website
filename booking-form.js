@@ -1,15 +1,13 @@
 (() => {
   "use strict";
 
-  const form = document.querySelector("[data-ajax-enquiry]");
+  const form = document.querySelector(".enquiry-form");
   if (!form) return;
 
   const checkIn = form.querySelector("#enquiry-arrival");
   const checkOut = form.querySelector("#enquiry-departure");
   const phone = form.querySelector("#enquiry-phone");
-  const submit = form.querySelector(".enquiry-submit");
   const status = form.querySelector("[data-enquiry-status]");
-  const originalButton = submit.innerHTML;
 
   // Use a local calendar date (not UTC) to avoid timezone date shifts.
   const today = new Date();
@@ -42,56 +40,41 @@
 
   // Telephone fields accept international punctuation, but not alphabetic characters.
   phone.addEventListener("input", () => {
-    phone.value = phone.value.replace(/[^0-9+().\s-]/g, "").slice(0, 20);
+    phone.value = phone.value.replace(/[^0-9+().\\s-]/g, "").slice(0, 20);
   });
 
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    status.textContent = "";
-    status.classList.remove("is-error", "is-success");
-
+  // FormSubmit now receives a normal browser POST. This avoids cross-origin
+  // fetch/CORS failures and lets its own endpoint handle the response.
+  form.addEventListener("submit", (event) => {
     if (checkIn.value && checkOut.value && checkOut.value <= checkIn.value) {
+      event.preventDefault();
       status.textContent = "Please choose a check-out date after your check-in date.";
       status.classList.add("is-error");
       checkOut.focus();
       return;
     }
-    if (!form.reportValidity()) return;
-
-    submit.disabled = true;
-    submit.innerHTML = "Sending enquiry…";
-    status.textContent = "Sending your enquiry securely. Please keep this page open.";
-    status.classList.remove("is-error", "is-success");
-
-    try {
-      const payload = Object.fromEntries(new FormData(form).entries());
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json();
-
-      // FormSubmit's AJAX API reports success as the string "true".
-      if (String(result.success) !== "true") {
-        throw new Error(result.message || "We couldn't send your enquiry just now. Please try again.");
-      }
-
-      form.reset();
-      checkIn.min = localToday;
-      checkOut.min = localToday;
-      checkOut.disabled = true;
-      status.textContent = "Thanks! Your enquiry has been sent. We'll be in touch as soon as we can.";
-      status.classList.add("is-success");
-    } catch (error) {
-      status.textContent = error.message || "Something went wrong. Please try again, or email saikwalityhome@gmail.com directly.";
-      status.classList.add("is-error");
-    } finally {
-      submit.disabled = false;
-      submit.innerHTML = originalButton;
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      return;
     }
+    const button = form.querySelector(".enquiry-submit");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Sending enquiry…";
+    }
+    status.textContent = "Sending your enquiry securely. Please wait…";
+    status.classList.remove("is-error", "is-success");
   });
+
+  // FormSubmit redirects back here after a successful submission.
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("enquiry") === "sent") {
+    status.textContent = "Thanks! Your enquiry has been submitted. We'll be in touch as soon as we can.";
+    status.classList.add("is-success");
+    form.reset();
+    checkIn.min = localToday;
+    checkOut.min = localToday;
+    checkOut.disabled = true;
+    history.replaceState({}, document.title, window.location.pathname + "#contact-form");
+  }
 })();
