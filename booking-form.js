@@ -40,7 +40,7 @@
 
   // Telephone fields accept international punctuation, but not alphabetic characters.
   phone.addEventListener("input", () => {
-    phone.value = phone.value.replace(/[^0-9+().\\s-]/g, "").slice(0, 20);
+    phone.value = phone.value.replace(/[^0-9+(). -]/g, "").slice(0, 20);
   });
 
   // FormSubmit now receives a normal browser POST. This avoids cross-origin
